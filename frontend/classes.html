@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElimuKit - Classes & Learning</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Enhanced Classes Page Styles */
+        .classes-hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: var(--spacing-6) 0;
+            text-align: center;
+            margin: 0;
+            border-radius: 0;
+        }
+
+        .classes-section {
+            padding: var(--spacing-6);
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .grade-levels h2 {
+            text-align: center;
+            margin-bottom: var(--spacing-5);
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-text);
+        }
+
+        .grade-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-5);
+            margin-bottom: var(--spacing-6);
+        }
+
+        .grade-category {
+            background: linear-gradient(145deg, #ffffff, #f8f9ff);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-6);
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow-md);
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .grade-category::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+        }
+
+        .grade-category:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--color-primary);
+        }
+
+        .grade-category.primary::before {
+            background: linear-gradient(90deg, #ff6b35, #f7931e);
+        }
+
+        .grade-category.junior::before {
+            background: linear-gradient(90deg, #00d4aa, #00a085);
+        }
+
+        .grade-category.senior::before {
+            background: linear-gradient(90deg, #7b68ee, #6a5acd);
+        }
+
+        .grade-category.resources::before {
+            background: linear-gradient(90deg, #ff4444, #cc0000);
+        }
+
+        .grade-icon {
+            font-size: 4rem;
+            margin-bottom: var(--spacing-3);
+            display: block;
+        }
+
+        .grade-category h3 {
+            font-size: 1.8rem;
+            margin-bottom: var(--spacing-2);
+            color: var(--color-text);
+        }
+
+        .grade-category p {
+            color: var(--color-text-light);
+            margin-bottom: var(--spacing-3);
+            font-size: 1.1rem;
+        }
+
+        .grade-subjects {
+            background: var(--color-surface-2);
+            padding: var(--spacing-2);
+            border-radius: var(--radius-md);
+            font-size: 0.9rem;
+            color: var(--color-text-muted);
+        }
+
+        /* Grade Selection Styles */
+        .grade-selection {
+            background: var(--color-card);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-6);
+            box-shadow: var(--shadow-md);
+        }
+
+        .back-btn {
+            background: var(--color-surface);
+            border: 1px solid var(--border-color);
+            padding: var(--spacing-2) var(--spacing-4);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: var(--transition);
+            margin-bottom: var(--spacing-4);
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-1);
+        }
+
+        .back-btn:hover {
+            background: var(--color-surface-2);
+            border-color: var(--color-primary);
+        }
+
+        .specific-grades-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-4);
+        }
+
+        .grade-card {
+            background: linear-gradient(145deg, #ffffff, #f8f9ff);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-5);
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+        }
+
+        .grade-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--color-primary);
+        }
+
+        .grade-card-icon {
+            font-size: 3rem;
+            margin-bottom: var(--spacing-2);
+        }
+
+        .grade-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: var(--spacing-1);
+            color: var(--color-text);
+        }
+
+        .grade-card p {
+            color: var(--color-text-light);
+            margin-bottom: var(--spacing-2);
+        }
+
+        .subject-count {
+            background: var(--color-primary);
+            color: white;
+            padding: var(--spacing-1) var(--spacing-2);
+            border-radius: var(--radius-full);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Subjects Display Styles */
+        .subjects-section {
+            background: var(--color-card);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-6);
+            box-shadow: var(--shadow-md);
+        }
+
+        .subjects-header {
+            margin-bottom: var(--spacing-5);
+        }
+
+        .subjects-header h2 {
+            font-size: 2rem;
+            margin-bottom: var(--spacing-2);
+            color: var(--color-text);
+        }
+
+        .subjects-header p {
+            color: var(--color-text-light);
+            font-size: 1.1rem;
+        }
+
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--spacing-4);
+        }
+
+        .subject-card {
+            background: linear-gradient(145deg, #ffffff, #f8f9ff);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-5);
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+        }
+
+        .subject-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--color-primary);
+        }
+
+        .subject-icon {
+            font-size: 3rem;
+            margin-bottom: var(--spacing-3);
+        }
+
+        .subject-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: var(--spacing-2);
+            color: var(--color-text);
+        }
+
+        .subject-card p {
+            color: var(--color-text-light);
+            margin-bottom: var(--spacing-3);
+        }
+
+        .lesson-count {
+            background: var(--color-secondary);
+            color: white;
+            padding: var(--spacing-1) var(--spacing-2);
+            border-radius: var(--radius-full);
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: var(--spacing-3);
+            display: inline-block;
+        }
+
+        /* Lessons Display Styles */
+        .lessons-section {
+            background: var(--color-card);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-6);
+            box-shadow: var(--shadow-md);
+        }
+
+        .lessons-header {
+            margin-bottom: var(--spacing-5);
+        }
+
+        .lessons-header h2 {
+            font-size: 2rem;
+            margin-bottom: var(--spacing-3);
+            color: var(--color-text);
+        }
+
+        .progress-indicator {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-3);
+            margin-top: var(--spacing-3);
+        }
+
+        .progress-indicator span {
+            color: var(--color-text-light);
+            font-weight: 500;
+        }
+
+        .progress-bar {
+            flex: 1;
+            background: var(--color-surface-2);
+            border-radius: var(--radius-full);
+            height: 8px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+            border-radius: var(--radius-full);
+            transition: width 0.3s ease;
+        }
+
+        .lessons-grid {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-3);
+        }
+
+        .lesson-card {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-4);
+            padding: var(--spacing-4);
+            background: linear-gradient(145deg, #ffffff, #f8f9ff);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .lesson-card:hover {
+            transform: translateX(5px);
+            border-color: var(--color-primary);
+            box-shadow: var(--shadow-md);
+        }
+
+        .lesson-card.completed {
+            background: linear-gradient(145deg, #f0fdf4, #dcfce7);
+            border-color: var(--color-success);
+        }
+
+        .lesson-number {
+            background: var(--color-primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .lesson-card.completed .lesson-number {
+            background: var(--color-success);
+        }
+
+        .lesson-content {
+            flex: 1;
+        }
+
+        .lesson-content h4 {
+            font-size: 1.3rem;
+            margin-bottom: var(--spacing-1);
+            color: var(--color-text);
+        }
+
+        .lesson-content p {
+            color: var(--color-text-light);
+            margin-bottom: var(--spacing-2);
+        }
+
+        .lesson-meta {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-3);
+            font-size: 0.9rem;
+        }
+
+        .duration {
+            color: var(--color-text-muted);
+        }
+
+        .completed-badge {
+            background: var(--color-success);
+            color: white;
+            padding: var(--spacing-1) var(--spacing-2);
+            border-radius: var(--radius-sm);
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* Resources Styles */
+        .resources-section {
+            background: var(--color-card);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-6);
+            box-shadow: var(--shadow-md);
+        }
+
+        .resources-categories {
+            margin-top: var(--spacing-5);
+        }
+
+        .resource-tabs {
+            display: flex;
+            gap: var(--spacing-2);
+            margin-bottom: var(--spacing-5);
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: var(--spacing-2) var(--spacing-4);
+            border: 2px solid var(--border-color);
+            background: var(--color-surface);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .tab-btn.active {
+            background: var(--color-primary);
+            color: white;
+            border-color: var(--color-primary);
+        }
+
+        .tab-btn:hover {
+            border-color: var(--color-primary);
+        }
+
+        .resources-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: var(--spacing-4);
+        }
+
+        .resource-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--spacing-4);
+            background: linear-gradient(145deg, #ffffff, #f8f9ff);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .resource-card:hover {
+            box-shadow: var(--shadow-md);
+            border-color: var(--color-primary);
+        }
+
+        .resource-info h4 {
+            font-size: 1.2rem;
+            margin-bottom: var(--spacing-1);
+            color: var(--color-text);
+        }
+
+        .resource-info p {
+            color: var(--color-text-light);
+            margin-bottom: var(--spacing-2);
+        }
+
+        .resource-level {
+            background: var(--color-accent);
+            color: white;
+            padding: var(--spacing-1) var(--spacing-2);
+            border-radius: var(--radius-sm);
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .resource-actions {
+            display: flex;
+            gap: var(--spacing-2);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            border: 2px solid var(--color-primary);
+            color: var(--color-primary);
+            padding: var(--spacing-2) var(--spacing-3);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .btn-ghost:hover {
+            background: var(--color-primary);
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .grade-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .specific-grades-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+
+            .subjects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .lesson-card {
+                flex-direction: column;
+                text-align: center;
+                gap: var(--spacing-3);
+            }
+
+            .resource-card {
+                flex-direction: column;
+                gap: var(--spacing-3);
+                text-align: center;
+            }
+
+            .resource-actions {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-brand">ElimuKit</div>
+        <ul class="navbar-menu">
+            <li><a href="classes.html">📚 Classes</a></li>
+            <li><a href="quiz.html">🎯 Quiz</a></li>
+            <li><a href="payments.html">💳 Subscribe</a></li>
+            <li><a href="#" onclick="logout()">🚪 Logout</a></li>
+        </ul>
+    </nav>
+
+    <section class="classes-hero">
+        <div class="hero-content">
+            <h1>📖 Choose Your Learning Level</h1>
+            <p>Comprehensive education from Primary to Secondary level with engaging content and interactive quizzes</p>
+        </div>
+    </section>
+
+    <section class="classes-section">
+        <div class="grade-levels">
+            <h2>🎓 Select Your Education Level</h2>
+            <div class="grade-grid">
+                <div class="grade-category primary" onclick="showGrades('primary')">
+                    <div class="grade-icon">🎒</div>
+                    <h3>Primary School</h3>
+                    <p>Grades 1-6 • Ages 6-12</p>
+                    <div class="grade-subjects">Math • Science • English • Kiswahili • Social Studies</div>
+                </div>
+                
+                <div class="grade-category junior" onclick="showGrades('junior')">
+                    <div class="grade-icon">📐</div>
+                    <h3>Junior Secondary</h3>
+                    <p>Grades 7-9 • Ages 13-15</p>
+                    <div class="grade-subjects">Advanced Math • Sciences • Languages • Arts</div>
+                </div>
+                
+                <div class="grade-category senior" onclick="showGrades('senior')">
+                    <div class="grade-icon">🎓</div>
+                    <h3>Senior Secondary</h3>
+                    <p>Forms 1-4 • Ages 16-19</p>
+                    <div class="grade-subjects">Specialized Subjects • KCSE Preparation</div>
+                </div>
+                
+                <div class="grade-category resources" onclick="showResources()">
+                    <div class="grade-icon">📚</div>
+                    <h3>Setbooks & Guides</h3>
+                    <p>Literature & Study Materials</p>
+                    <div class="grade-subjects">Novels • Poetry • Study Guides • Notes</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="grade-selection" class="grade-selection hidden">
+            <button class="back-btn" onclick="backToLevels()">← Back to Education Levels</button>
+            <h2 id="level-title">Primary School Classes</h2>
+            <div id="specific-grades" class="specific-grades-grid">
+            </div>
+        </div>
+
+        <div id="subjects-display" class="subjects-section hidden">
+            <div class="subjects-header">
+                <button class="back-btn" onclick="backToGrades()">← Back to Grades</button>
+                <h2 id="subjects-title">Grade 1 Subjects</h2>
+                <p id="subjects-description">Foundation learning with interactive content</p>
+            </div>
+            <div id="subjects-grid" class="subjects-grid">
+            </div>
+        </div>
+
+        <div id="lessons-display" class="lessons-section hidden">
+            <div class="lessons-header">
+                <button class="back-btn" onclick="backToSubjects()">← Back to Subjects</button>
+                <h2 id="lessons-title">Mathematics Lessons</h2>
+                <div class="progress-indicator">
+                    <span id="lessons-progress">0 of 10 lessons completed</span>
+                    <div class="progress-bar">
+                        <div id="lessons-progress-bar" class="progress-fill" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+            <div id="lessons-grid" class="lessons-grid">
+            </div>
+        </div>
+
+        <div id="resources-display" class="resources-section hidden">
+            <button class="back-btn" onclick="backToLevels()">← Back to Education Levels</button>
+            <h2>📚 Setbooks & Study Resources</h2>
+            
+            <div class="resources-categories">
+                <div class="resource-tabs">
+                    <button class="tab-btn active" onclick="showResourceCategory('literature')">📖 Literature</button>
+                    <button class="tab-btn" onclick="showResourceCategory('guides')">📝 Study Guides</button>
+                    <button class="tab-btn" onclick="showResourceCategory('notes')">📋 Revision Notes</button>
+                    <button class="tab-btn" onclick="showResourceCategory('past-papers')">📄 Past Papers</button>
+                </div>
+                
+                <div id="resources-content" class="resources-content">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="toast-container"></div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>ElimuKit</h4>
+                <p>Quality education for all Kenyan students</p>
+            </div>
+            <div class="footer-section">
+                <h4>Education Levels</h4>
+                <ul>
+                    <li>Primary (Grades 1-6)</li>
+                    <li>Junior Secondary (Grades 7-9)</li>
+                    <li>Senior Secondary (Forms 1-4)</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Resources</h4>
+                <ul>
+                    <li>Interactive Lessons</li>
+                    <li>Practice Quizzes</li>
+                    <li>Study Guides</li>
+                    <li>Past Papers</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 ElimuKit. Empowering Kenyan education.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Grade structure data
+        const gradeStructure = {
+            primary: {
+                title: "Primary School Classes",
+                description: "Foundation education with interactive learning",
+                grades: [
+                    { id: 1, name: "Grade 1", age: "6-7 years", icon: "🌱" },
+                    { id: 2, name: "Grade 2", age: "7-8 years", icon: "🌿" },
+                    { id: 3, name: "Grade 3", age: "8-9 years", icon: "🌳" },
+                    { id: 4, name: "Grade 4", age: "9-10 years", icon: "📚" },
+                    { id: 5, name: "Grade 5", age: "10-11 years", icon: "🎯" },
+                    { id: 6, name: "Grade 6", age: "11-12 years", icon: "🏆" }
+                ]
+            },
+            junior: {
+                title: "Junior Secondary Classes",
+                description: "Advanced learning and skill development",
+                grades: [
+                    { id: 7, name: "Grade 7", age: "12-13 years", icon: "🔬" },
+                    { id: 8, name: "Grade 8", age: "13-14 years", icon: "📊" },
+                    { id: 9, name: "Grade 9", age: "14-15 years", icon: "🎓" }
+                ]
+            },
+            senior: {
+                title: "Senior Secondary Classes",
+                description: "Specialized subjects and KCSE preparation",
+                grades: [
+                    { id: 10, name: "Form 1", age: "15-16 years", icon: "📖" },
+                    { id: 11, name: "Form 2", age: "16-17 years", icon: "⚗️" },
+                    { id: 12, name: "Form 3", age: "17-18 years", icon: "📈" },
+                    { id: 13, name: "Form 4", age: "18-19 years", icon: "🎖️" }
+                ]
+            }
+        };
+
+        // Subject structure by grade
+        const subjectsByGrade = {
+            1: ["Mathematics", "English", "Kiswahili", "Environmental Activities", "Creative Arts"],
+            2: ["Mathematics", "English", "Kiswahili", "Environmental Activities", "Creative Arts", "Physical Education"],
+            3: ["Mathematics", "English", "Kiswahili", "Science & Technology", "Social Studies", "Creative Arts"],
+            4: ["Mathematics", "English", "Kiswahili", "Science & Technology", "Social Studies", "Creative Arts"],
+            5: ["Mathematics", "English", "Kiswahili", "Science & Technology", "Social Studies", "Creative Arts"],
+            6: ["Mathematics", "English", "Kiswahili", "Science & Technology", "Social Studies", "Creative Arts"],
+            7: ["Mathematics", "English", "Kiswahili", "Integrated Science", "Social Studies", "Creative Arts", "Physical Education"],
+            8: ["Mathematics", "English", "Kiswahili", "Integrated Science", "Social Studies", "Creative Arts", "Physical Education"],
+            9: ["Mathematics", "English", "Kiswahili", "Integrated Science", "Social Studies", "Creative Arts", "Physical Education"],
+            10: ["Mathematics", "English", "Kiswahili", "Biology", "Chemistry", "Physics", "History", "Geography", "Computer Studies"],
+            11: ["Mathematics", "English", "Kiswahili", "Biology", "Chemistry", "Physics", "History", "Geography", "Computer Studies"],
+            12: ["Mathematics", "English", "Kiswahili", "Biology", "Chemistry", "Physics", "History", "Geography", "Computer Studies"],
+            13: ["Mathematics", "English", "Kiswahili", "Biology", "Chemistry", "Physics", "History", "Geography", "Computer Studies"]
+        };
+
+        // Resources data
+        const resourcesData = {
+            literature: [
+                { title: "The River and the Source", author: "Margaret Ogola", level: "Form 1-4", type: "Novel" },
+                { title: "Inheritance", author: "David Mulwa", level: "Form 1-4", type: "Play" },
+                { title: "The Caucasian Chalk Circle", author: "Bertolt Brecht", level: "Form 3-4", type: "Play" },
+                { title: "A Doll's House", author: "Henrik Ibsen", level: "Form 3-4", type: "Play" },
+                { title: "Songs of Lawino", author: "Okot p'Bitek", level: "Form 1-4", type: "Poetry" }
+            ],
+            guides: [
+                { title: "KCSE Mathematics Guide", subject: "Mathematics", level: "Form 1-4" },
+                { title: "English Grammar Essentials", subject: "English", level: "All Levels" },
+                { title: "Science Practical Guide", subject: "Science", level: "Grade 4-9" },
+                { title: "Kiswahili Sarufi", subject: "Kiswahili", level: "All Levels" }
+            ],
+            notes: [
+                { title: "Form 4 Chemistry Notes", subject: "Chemistry", level: "Form 4" },
+                { title: "Biology Revision Notes", subject: "Biology", level: "Form 3-4" },
+                { title: "Mathematics Formulas", subject: "Mathematics", level: "Form 1-4" },
+                { title: "History Timeline", subject: "History", level: "Form 1-4" }
+            ],
+            "past-papers": [
+                { title: "KCSE 2023 Mathematics", subject: "Mathematics", year: "2023" },
+                { title: "KCSE 2023 English", subject: "English", year: "2023" },
+                { title: "KCSE 2022 Biology", subject: "Biology", year: "2022" },
+                { title: "KCSE 2022 Chemistry", subject: "Chemistry", year: "2022" }
+            ]
+        };
+
+        // Navigation functions
+        function showGrades(level) {
+            document.querySelector('.grade-levels').classList.add('hidden');
+            document.getElementById('grade-selection').classList.remove('hidden');
+            
+            const levelData = gradeStructure[level];
+            document.getElementById('level-title').textContent = levelData.title;
+            
+            const gradesGrid = document.getElementById('specific-grades');
+            gradesGrid.innerHTML = '';
+            
+            levelData.grades.forEach(grade => {
+                const gradeCard = document.createElement('div');
+                gradeCard.className = 'grade-card';
+                gradeCard.onclick = () => showSubjects(grade.id, grade.name);
+                gradeCard.innerHTML = `
+                    <div class="grade-card-icon">${grade.icon}</div>
+                    <h3>${grade.name}</h3>
+                    <p>${grade.age}</p>
+                    <div class="subject-count">${subjectsByGrade[grade.id].length} subjects</div>
+                `;
+                gradesGrid.appendChild(gradeCard);
+            });
+        }
+
+        function showSubjects(gradeId, gradeName) {
+            document.getElementById('grade-selection').classList.add('hidden');
+            document.getElementById('subjects-display').classList.remove('hidden');
+            
+            document.getElementById('subjects-title').textContent = `${gradeName} Subjects`;
+            
+            const subjects = subjectsByGrade[gradeId];
+            const subjectsGrid = document.getElementById('subjects-grid');
+            subjectsGrid.innerHTML = '';
+            
+            subjects.forEach(subject => {
+                const subjectCard = document.createElement('div');
+                subjectCard.className = 'subject-card';
+                subjectCard.onclick = () => showLessons(subject, gradeName);
+                subjectCard.innerHTML = `
+                    <div class="subject-icon">${getSubjectIcon(subject)}</div>
+                    <h3>${subject}</h3>
+                    <p>Interactive lessons and practice</p>
+                    <div class="lesson-count">${Math.floor(Math.random() * 15) + 5} lessons</div>
+                    <button class="btn-primary">Start Learning</button>
+                `;
+                subjectsGrid.appendChild(subjectCard);
+            });
+        }
+
+        function showLessons(subject, grade) {
+            document.getElementById('subjects-display').classList.add('hidden');
+            document.getElementById('lessons-display').classList.remove('hidden');
+            
+            document.getElementById('lessons-title').textContent = `${subject} - ${grade}`;
+            
+            // Generate sample lessons
+            const lessons = generateSampleLessons(subject);
+            const lessonsGrid = document.getElementById('lessons-grid');
+            lessonsGrid.innerHTML = '';
+            
+            lessons.forEach((lesson, index) => {
+                const lessonCard = document.createElement('div');
+                lessonCard.className = `lesson-card ${lesson.completed ? 'completed' : ''}`;
+                lessonCard.innerHTML = `
+                    <div class="lesson-number">${index + 1}</div>
+                    <div class="lesson-content">
+                        <h4>${lesson.title}</h4>
+                        <p>${lesson.description}</p>
+                        <div class="lesson-meta">
+                            <span class="duration">⏱️ ${lesson.duration}</span>
+                            ${lesson.completed ? '<span class="completed-badge">✅ Completed</span>' : ''}
+                        </div>
+                    </div>
+                    <button class="btn-secondary ${lesson.completed ? 'btn-ghost' : ''}" 
+                            onclick="startLesson('${lesson.title}', ${lesson.completed})">
+                        ${lesson.completed ? 'Review' : 'Start'}
+                    </button>
+                `;
+                lessonsGrid.appendChild(lessonCard);
+            });
+            
+            // Update progress
+            const completed = lessons.filter(l => l.completed).length;
+            document.getElementById('lessons-progress').textContent = `${completed} of ${lessons.length} lessons completed`;
+            document.getElementById('lessons-progress-bar').style.width = `${(completed / lessons.length) * 100}%`;
+        }
+
+        function showResources() {
+            document.querySelector('.grade-levels').classList.add('hidden');
+            document.getElementById('resources-display').classList.remove('hidden');
+            showResourceCategory('literature');
+            showToast('info', 'Resources feature coming soon!');
+        }
+
+        function showResourceCategory(category) {
+            // Update active tab
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event?.target?.classList.add('active');
+            
+            const content = document.getElementById('resources-content');
+            const resources = resourcesData[category];
+            
+            content.innerHTML = '';
+            resources.forEach(resource => {
+                const resourceCard = document.createElement('div');
+                resourceCard.className = 'resource-card';
+                resourceCard.innerHTML = `
+                    <div class="resource-info">
+                        <h4>${resource.title}</h4>
+                        <p>${resource.author || resource.subject || resource.year || 'Study Resource'}</p>
+                        <span class="resource-level">${resource.level || 'All Levels'}</span>
+                    </div>
+                    <div class="resource-actions">
+                        <button class="btn-primary">📖 Read</button>
+                        <button class="btn-secondary">⬇️ Download</button>
+                    </div>
+                `;
+                content.appendChild(resourceCard);
+            });
+        }
+
+        // Navigation back functions
+        function backToLevels() {
+            document.querySelectorAll('.grade-levels, #grade-selection, #subjects-display, #lessons-display, #resources-display')
+                .forEach(el => el.classList.add('hidden'));
+            document.querySelector('.grade-levels').classList.remove('hidden');
+        }
+
+        function backToGrades() {
+            document.getElementById('subjects-display').classList.add('hidden');
+            document.getElementById('grade-selection').classList.remove('hidden');
+        }
+
+        function backToSubjects() {
+            document.getElementById('lessons-display').classList.add('hidden');
+            document.getElementById('subjects-display').classList.remove('hidden');
+        }
+
+        // Utility functions
+        function getSubjectIcon(subject) {
+            const icons = {
+                'Mathematics': '🧮',
+                'English': '📚',
+                'Kiswahili': '🇰🇪',
+                'Science & Technology': '🔬',
+                'Environmental Activities': '🌱',
+                'Social Studies': '🌍',
+                'Creative Arts': '🎨',
+                'Physical Education': '⚽',
+                'Integrated Science': '⚗️',
+                'Biology': '🧬',
+                'Chemistry': '⚗️',
+                'Physics': '⚡',
+                'History': '📜',
+                'Geography': '🗺️',
+                'Computer Studies': '💻'
+            };
+            return icons[subject] || '📖';
+        }
+
+        function generateSampleLessons(subject) {
+            const mathLessons = [
+                { title: 'Numbers 1-20', description: 'Learn to count and recognize numbers', duration: '15 min', completed: true },
+                { title: 'Addition Basics', description: 'Adding single digit numbers', duration: '20 min', completed: true },
+                { title: 'Subtraction Basics', description: 'Taking away numbers', duration: '20 min', completed: false },
+                { title: 'Shapes and Patterns', description: 'Identify common shapes', duration: '25 min', completed: false },
+                { title: 'Time and Calendar', description: 'Reading simple time', duration: '30 min', completed: false }
+            ];
+            
+            const englishLessons = [
+                { title: 'Alphabet Recognition', description: 'Learn A-Z uppercase and lowercase', duration: '20 min', completed: true },
+                { title: 'Phonics Basics', description: 'Letter sounds and pronunciation', duration: '25 min', completed: false },
+                { title: 'Simple Words', description: 'Reading 3-letter words', duration: '20 min', completed: false },
+                { title: 'Sentence Formation', description: 'Making simple sentences', duration: '30 min', completed: false }
+            ];
+            
+            const scienceLessons = [
+                { title: 'Our Five Senses', description: 'Sight, hearing, touch, taste, smell', duration: '25 min', completed: true },
+                { title: 'Animals Around Us', description: 'Domestic and wild animals', duration: '30 min', completed: false },
+                { title: 'Plants We Know', description: 'Parts of plants and their uses', duration: '25 min', completed: false },
+                { title: 'Weather Changes', description: 'Sunny, rainy, cloudy days', duration: '20 min', completed: false }
+            ];
+            
+            if (subject.includes('Math')) return mathLessons;
+            if (subject.includes('English')) return englishLessons;
+            if (subject.includes('Science') || subject.includes('Environmental')) return scienceLessons;
+            
+            // Default lessons for other subjects
+            return [
+                { title: 'Introduction to ' + subject, description: 'Basic concepts and overview', duration: '20 min', completed: false },
+                { title: 'Fundamentals', description: 'Core principles and rules', duration: '25 min', completed: false },
+                { title: 'Practice Exercises', description: 'Apply what you\'ve learned', duration: '30 min', completed: false },
+                { title: 'Advanced Topics', description: 'More challenging concepts', duration: '35 min', completed: false }
+            ];
+        }
+
+        function startLesson(title, completed) {
+            if (completed) {
+                showToast('info', `Reviewing lesson: ${title}`);
+            } else {
+                showToast('success', `Starting lesson: ${title}`);
+                // Here you would navigate to the actual lesson content
+            }
+        }
+
+        // Make functions globally available
+        window.showGrades = showGrades;
+        window.showSubjects = showSubjects;
+        window.showLessons = showLessons;
+        window.showResources = showResources;
+        window.showResourceCategory = showResourceCategory;
+        window.backToLevels = backToLevels;
+        window.backToGrades = backToGrades;
+        window.backToSubjects = backToSubjects;
+        window.startLesson = startLesson;
+    </script>
+</body>
+</html>

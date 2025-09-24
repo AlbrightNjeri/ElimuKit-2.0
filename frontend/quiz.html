@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElimuKit - Quiz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Enhanced Quiz Page Styles */
+        .quiz-section {
+            padding: var(--spacing-6);
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .quiz-container {
+            background: var(--color-card);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-6);
+            box-shadow: var(--shadow-lg);
+            margin-bottom: var(--spacing-5);
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-4);
+            margin: var(--spacing-5) 0;
+        }
+
+        .quiz-btn {
+            width: 100%;
+            padding: var(--spacing-4);
+            border-radius: var(--radius-lg);
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .quiz-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Enhanced Quiz Interface */
+        .quiz-header {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            color: white;
+            padding: var(--spacing-5);
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--spacing-5);
+            text-align: center;
+        }
+
+        .quiz-header h2 {
+            margin-bottom: var(--spacing-3);
+            font-size: 2rem;
+        }
+
+        .quiz-progress {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-3);
+            margin-top: var(--spacing-3);
+        }
+
+        .quiz-progress .progress-bar {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius-full);
+            height: 8px;
+            overflow: hidden;
+        }
+
+        .quiz-progress .progress-fill {
+            height: 100%;
+            background: white;
+            border-radius: var(--radius-full);
+            transition: width 0.3s ease;
+        }
+
+        #question-counter {
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .question-card {
+            background: var(--color-surface-2);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-6);
+            box-shadow: var(--shadow-md);
+        }
+
+        .question-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: var(--spacing-4);
+            color: var(--color-text);
+            line-height: 1.4;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-3);
+            margin-bottom: var(--spacing-5);
+        }
+
+        .option-btn {
+            padding: var(--spacing-3);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            background: var(--color-card);
+            text-align: left;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+
+        .option-btn:hover {
+            background: var(--color-surface-2);
+            border-color: var(--color-primary);
+        }
+
+        .option-btn.selected {
+            background: var(--color-primary);
+            color: white;
+            border-color: var(--color-primary);
+        }
+
+        .option-btn.correct {
+            background: var(--color-success);
+            color: white;
+            border-color: var(--color-success);
+        }
+
+        .option-btn.incorrect {
+            background: var(--color-error);
+            color: white;
+            border-color: var(--color-error);
+        }
+
+        .quiz-actions {
+            display: flex;
+            gap: var(--spacing-3);
+            justify-content: center;
+        }
+
+        /* Enhanced Results */
+        .results-card {
+            background: linear-gradient(145deg, var(--color-surface), var(--color-surface-2));
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-6);
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .score-display {
+            margin-bottom: var(--spacing-5);
+        }
+
+        .score-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--spacing-4);
+            color: white;
+            font-size: 2.5rem;
+            font-weight: 700;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .score-circle small {
+            font-size: 1rem;
+            margin-left: var(--spacing-1);
+        }
+
+        .results-details {
+            background: var(--color-card);
+            padding: var(--spacing-4);
+            border-radius: var(--radius-md);
+            margin: var(--spacing-4) 0;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .results-actions {
+            display: flex;
+            gap: var(--spacing-3);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Enhanced Leaderboard */
+        .leaderboard-preview {
+            background: var(--color-card);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-5);
+            box-shadow: var(--shadow-md);
+            margin-top: var(--spacing-5);
+        }
+
+        .leaderboard-preview h3 {
+            text-align: center;
+            margin-bottom: var(--spacing-4);
+            color: var(--color-primary);
+            font-size: 1.5rem;
+        }
+
+        .leaderboard-entry {
+            display: grid;
+            grid-template-columns: auto 1fr auto auto;
+            gap: var(--spacing-3);
+            padding: var(--spacing-3);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--spacing-2);
+            background: var(--color-surface);
+            transition: var(--transition);
+        }
+
+        .leaderboard-entry:hover {
+            background: var(--color-surface-2);
+            transform: translateX(5px);
+        }
+
+        .leaderboard-entry:nth-child(odd) {
+            background: var(--color-surface-2);
+        }
+
+        .leaderboard-entry:nth-child(odd):hover {
+            background: var(--color-surface);
+        }
+
+        .leaderboard-rank {
+            font-weight: 700;
+            color: var(--color-text-light);
+            display: flex;
+            align-items: center;
+            min-width: 60px;
+        }
+
+        .leaderboard-rank.gold {
+            color: #fbbf24;
+            font-size: 1.1rem;
+        }
+
+        .leaderboard-rank.silver {
+            color: #9ca3af;
+            font-size: 1.1rem;
+        }
+
+        .leaderboard-rank.bronze {
+            color: #d97706;
+            font-size: 1.1rem;
+        }
+
+        .leaderboard-name {
+            font-weight: 500;
+            color: var(--color-text);
+        }
+
+        .leaderboard-score {
+            font-weight: 700;
+            color: var(--color-primary);
+            font-size: 1.1rem;
+        }
+
+        .leaderboard-date {
+            color: var(--color-text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Enhanced Leaderboard Modal */
+        .leaderboard-modal {
+            max-width: 800px;
+            width: 95%;
+        }
+
+        .leaderboard-modal h2 {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-align: center;
+        }
+
+        .leaderboard-full {
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .leaderboard-entry.header {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            color: white;
+            font-weight: 700;
+            position: sticky;
+            top: 0;
+            z-index: 1;
+            margin-bottom: var(--spacing-3);
+        }
+
+        .leaderboard-entry.header:hover {
+            transform: none;
+        }
+
+        /* Scrollbar styling for leaderboard */
+        .leaderboard-full::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .leaderboard-full::-webkit-scrollbar-track {
+            background: var(--color-surface);
+            border-radius: var(--radius-sm);
+        }
+
+        .leaderboard-full::-webkit-scrollbar-thumb {
+            background: var(--color-primary);
+            border-radius: var(--radius-sm);
+        }
+
+        @media (max-width: 768px) {
+            .quiz-options {
+                grid-template-columns: 1fr;
+            }
+
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .quiz-actions,
+            .results-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .quiz-actions button,
+            .results-actions button {
+                min-width: 200px;
+            }
+
+            .leaderboard-entry {
+                grid-template-columns: auto 1fr auto;
+                gap: var(--spacing-2);
+            }
+
+            .leaderboard-date {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-brand">ElimuKit</div>
+        <ul class="navbar-menu">
+            <li><a href="classes.html">📚 Classes</a></li>
+            <li><a href="quiz.html">🎯 Quiz</a></li>
+            <li><a href="payments.html">💳 Subscribe</a></li>
+            <li><a href="#" onclick="logout()">🚪 Logout</a></li>
+        </ul>
+    </nav>
+
+    <section class="quiz-section">
+        <!-- Quiz Selection -->
+        <div id="quiz-selection" class="quiz-container">
+            <h1>📚 Take a Quiz</h1>
+            <p>Test your knowledge and climb the leaderboard!</p>
+            
+            <div class="quiz-options">
+                <button class="btn-primary quiz-btn" onclick="startQuiz()">🧮 Mathematics Quiz</button>
+                <button class="btn-secondary quiz-btn" onclick="startScienceQuiz()">🔬 Science Quiz</button>
+                <button class="btn-accent quiz-btn" onclick="startEnglishQuiz()">📖 English Quiz</button>
+            </div>
+        </div>
+
+        <!-- Leaderboard Preview -->
+        <div class="leaderboard-preview">
+            <h3>🏆 Top Performers</h3>
+            <div id="leaderboard-list">Loading...</div>
+            <div style="text-align: center; margin-top: var(--spacing-4);">
+                <button class="btn-ghost" onclick="showFullLeaderboard()">View Full Leaderboard</button>
+            </div>
+        </div>
+
+        <!-- Quiz Interface -->
+        <div id="quiz-interface" class="quiz-container hidden">
+            <div class="quiz-header">
+                <h2 id="quiz-title">Mathematics Quiz</h2>
+                <div class="quiz-progress">
+                    <div class="progress-bar">
+                        <div id="progress-fill" class="progress-fill"></div>
+                    </div>
+                    <span id="question-counter">Question 1 of 5</span>
+                </div>
+            </div>
+
+            <div class="quiz-content">
+                <div id="quiz-question" class="question-card">
+                    <h3 id="question-text">Loading question...</h3>
+                    <div id="quiz-options" class="options-grid">
+                        <!-- Options will be loaded here -->
+                    </div>
+                    <div class="quiz-actions">
+                        <button id="quiz-submit" class="btn-primary" disabled onclick="submitAnswer()">
+                            Submit Answer
+                        </button>
+                        <button id="quiz-next" class="btn-secondary hidden" onclick="nextQuestion()">
+                            Next Question
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Results -->
+        <div id="quiz-results" class="quiz-container hidden">
+            <div class="results-card">
+                <div class="score-display">
+                    <div class="score-circle">
+                        <span id="final-score">85</span>
+                        <small>%</small>
+                    </div>
+                </div>
+                <h2 id="results-title">Great Job!</h2>
+                <div class="results-details">
+                    <p>You scored <strong id="score-points">85</strong> out of 100 points</p>
+                    <p>Correct answers: <span id="correct-count">4</span> out of <span id="total-count">5</span></p>
+                </div>
+                <div class="results-actions">
+                    <button class="btn-primary" onclick="retakeQuiz()">Try Again</button>
+                    <button class="btn-secondary" onclick="backToSelection()">Choose Another Quiz</button>
+                    <button class="btn-accent" onclick="showFullLeaderboard()">View Leaderboard</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Full Leaderboard Modal -->
+        <div id="leaderboard-modal" class="modal hidden">
+            <div class="modal-content leaderboard-modal">
+                <div class="modal-header">
+                    <h2>🏆 Leaderboard</h2>
+                    <button class="close-btn" onclick="closeLeaderboard()">&times;</button>
+                </div>
+                <div id="full-leaderboard" class="leaderboard-full">
+                    <div class="leaderboard-entry header">
+                        <span class="rank">#</span>
+                        <span class="name">Name</span>
+                        <span class="score">Score</span>
+                        <span class="date">Date</span>
+                    </div>
+                    <!-- Leaderboard entries will be populated here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+
+    <footer class="footer">
+        <p>&copy; 2024 ElimuKit. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

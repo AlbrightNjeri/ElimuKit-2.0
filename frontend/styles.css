@@ -1,0 +1,670 @@
+/* C:\ElimuKit\frontend\styles.css - Vibrant Theme */
+
+/* CSS Variables - Vibrant Color Palette */
+:root {
+  --color-primary: #ff6b35; /* Vibrant Orange */
+  --color-secondary: #00d4aa; /* Teal Green */
+  --color-accent: #7b68ee; /* Medium Slate Blue */
+  --color-success: #00c851; /* Success Green */
+  --color-warning: #ffbb33; /* Warning Amber */
+  --color-error: #ff4444; /* Error Red */
+  --color-info: #33b5e5; /* Info Blue */
+  
+  /* Background & Surface Colors */
+  --color-bg: #ffffff;
+  --color-surface: #f8f9ff;
+  --color-surface-2: #f0f2ff;
+  --color-card: #ffffff;
+  
+  /* Text Colors */
+  --color-text: #2c3e50;
+  --color-text-light: #6c757d;
+  --color-text-muted: #9aa0ac;
+  
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+  --gradient-secondary: linear-gradient(135deg, #00d4aa 0%, #00a085 100%);
+  --gradient-accent: linear-gradient(135deg, #7b68ee 0%, #6a5acd 100%);
+  
+  /* Shadows */
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 12px 24px rgba(0, 0, 0, 0.15);
+  
+  /* Spacing */
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 16px;
+  --spacing-4: 24px;
+  --spacing-5: 32px;
+  --spacing-6: 48px;
+  
+  /* Borders & Radius */
+  --border-color: #e6e8f0;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+  
+  /* Transitions */
+  --transition: all 0.3s ease-in-out;
+}
+
+/* Base Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+a:hover {
+  color: #ff8c5f;
+}
+
+/* Layout Containers */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-4);
+}
+
+.card {
+  background-color: var(--color-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: var(--spacing-5);
+}
+
+/* Navigation Bar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-4) var(--spacing-6);
+  background-color: var(--color-card);
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar-brand {
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: var(--color-primary);
+}
+
+.navbar-menu {
+  list-style: none;
+  display: flex;
+  gap: var(--spacing-4);
+}
+
+.navbar-menu li a {
+  font-weight: 600;
+  padding: var(--spacing-2);
+  border-radius: var(--radius-sm);
+  transition: background-color var(--transition);
+}
+
+.navbar-menu li a:hover {
+  background-color: var(--color-surface);
+}
+
+.navbar-menu .user-info {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
+}
+
+/* Buttons */
+.btn-primary, .btn-secondary, .btn-accent {
+  display: inline-block;
+  padding: var(--spacing-3) var(--spacing-4);
+  border: none;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #d15a2e;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-secondary {
+  background-color: var(--color-surface-2);
+  color: var(--color-text);
+}
+
+.btn-secondary:hover {
+  background-color: #e6e8f0;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-accent {
+  background-color: var(--color-accent);
+  color: white;
+}
+
+.btn-accent:hover {
+  background-color: #6a5acd;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Sections & Forms */
+.hero-content {
+  text-align: center;
+  padding: var(--spacing-6) 0;
+  background: var(--color-surface-2);
+  border-radius: var(--radius-lg);
+  margin: var(--spacing-5) var(--spacing-4);
+}
+
+.hero-content h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  background-image: var(--gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-content p {
+  color: var(--color-text-light);
+  max-width: 600px;
+  margin: var(--spacing-2) auto 0;
+}
+
+.form-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 100px);
+  padding: var(--spacing-5);
+  text-align: center;
+}
+
+.form-section h1 {
+  margin-bottom: var(--spacing-4);
+}
+
+.form-section .card {
+  max-width: 450px;
+  width: 100%;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+}
+
+label {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+input, select {
+  width: 100%;
+  padding: var(--spacing-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background-color: var(--color-surface);
+  transition: border-color var(--transition);
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px rgba(255, 107, 53, 0.2);
+}
+
+/* Classes Page */
+.classes-section {
+  padding: var(--spacing-6);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.classes-section h2 {
+  text-align: center;
+  margin-bottom: var(--spacing-5);
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.grade-grid, .subject-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--spacing-4);
+}
+
+.grade-card, .subject-card {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-5);
+  text-align: center;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-color);
+}
+
+.grade-card:hover, .subject-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-primary);
+}
+
+.grade-card h3, .subject-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: var(--spacing-2);
+}
+
+.grade-card p, .subject-card p {
+  color: var(--color-text-light);
+}
+
+.subject-selection, .lesson-selection, .lesson-content-display {
+  padding: var(--spacing-5);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-md);
+}
+
+.lesson-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+  margin-top: var(--spacing-4);
+}
+
+.lesson-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-4);
+  background-color: var(--color-card);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.lesson-card:hover {
+  transform: translateX(5px);
+  border-color: var(--color-primary);
+}
+
+.lesson-card-info h4 {
+  font-size: 1.2rem;
+  margin-bottom: var(--spacing-1);
+}
+
+.lesson-card-info p {
+  color: var(--color-text-light);
+  font-size: 0.9rem;
+}
+
+.lesson-details-card {
+  background-color: var(--color-surface-2);
+  padding: var(--spacing-4);
+  border-radius: var(--radius-lg);
+  border-left: 4px solid var(--color-primary);
+  margin-bottom: var(--spacing-4);
+}
+
+/* Quiz Page */
+.quiz-section {
+  padding: var(--spacing-6);
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.quiz-container {
+  padding: var(--spacing-5);
+  background-color: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.quiz-container h1 {
+  text-align: center;
+  margin-bottom: var(--spacing-2);
+}
+
+.quiz-container p {
+  text-align: center;
+  color: var(--color-text-light);
+  margin-bottom: var(--spacing-4);
+}
+
+.quiz-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--spacing-3);
+}
+
+.quiz-btn {
+  width: 100%;
+}
+
+.quiz-question {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+.question-text {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: var(--spacing-4);
+}
+
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--spacing-3);
+}
+
+.option-btn {
+  width: 100%;
+  padding: var(--spacing-3);
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background-color: var(--color-card);
+  text-align: left;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.option-btn:hover {
+  background-color: var(--color-surface-2);
+}
+
+.option-btn.selected {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px rgba(255, 107, 53, 0.2);
+}
+
+.option-btn.correct {
+  background-color: var(--color-success);
+  color: white;
+  border-color: var(--color-success);
+}
+
+.option-btn.incorrect {
+  background-color: var(--color-error);
+  color: white;
+  border-color: var(--color-error);
+}
+
+.quiz-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--spacing-4);
+}
+
+.quiz-actions button {
+  flex: 1;
+  margin-left: var(--spacing-2);
+}
+
+.quiz-actions button:first-child {
+  margin-left: 0;
+}
+
+/* Quiz Results */
+.quiz-results {
+  text-align: center;
+}
+
+.results-details {
+  background-color: var(--color-surface-2);
+  padding: var(--spacing-4);
+  border-radius: var(--radius-lg);
+  margin-top: var(--spacing-4);
+}
+
+.results-actions {
+  display: flex;
+  gap: var(--spacing-3);
+  justify-content: center;
+  margin-top: var(--spacing-4);
+}
+
+/* Modals */
+.modal {
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+}
+
+.modal.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-content {
+  background-color: var(--color-surface-2); /* Matches payments.html modal */
+  padding: var(--spacing-5);
+  border-radius: var(--radius-lg);
+  width: 90%;
+  max-width: 580px;
+  position: relative;
+  transform: scale(0.95);
+  transition: transform 0.3s ease-in-out;
+}
+
+.modal.visible .modal-content {
+  transform: scale(1);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-4);
+  padding-bottom: var(--spacing-3);
+}
+
+.modal-header h2 {
+  font-size: 1.8rem;
+  margin: 0;
+  color: var(--color-text);
+}
+
+.modal-header .close-btn {
+  background: none;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  color: var(--color-text-light);
+  transition: color var(--transition);
+}
+
+.modal-header .close-btn:hover {
+  color: var(--color-text);
+}
+
+/* Leaderboard Modal Specifics */
+.leaderboard-modal h2 {
+  color: var(--color-accent);
+}
+
+.leaderboard-full {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+
+.leaderboard-entry {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-3);
+  background-color: var(--color-surface);
+  border-radius: var(--radius-md);
+  font-weight: 500;
+}
+
+.leaderboard-entry .rank {
+  font-size: 1.2rem;
+  color: var(--color-text-light);
+}
+
+.leaderboard-entry .score {
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: var(--spacing-4);
+  color: var(--color-text-light);
+  border-top: 1px solid var(--border-color);
+  margin-top: var(--spacing-6);
+}
+
+/* Utility Classes */
+.hidden {
+  display: none;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Toast Styles */
+.toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: var(--spacing-4) var(--spacing-6);
+  border-radius: var(--radius-md);
+  color: white;
+  font-weight: 500;
+  opacity: 0;
+  transform: translateX(100%);
+  transition: var(--transition);
+  z-index: 1001;
+  max-width: 300px;
+  box-shadow: var(--shadow-lg);
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.toast.success { background: var(--color-success); }
+.toast.error { background: var(--color-error); }
+.toast.info { background: var(--color-info); }
+.toast.warning { background: var(--color-warning); }
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .navbar {
+    padding: var(--spacing-3);
+  }
+  
+  .navbar-menu {
+    gap: var(--spacing-3);
+    font-size: 0.9rem;
+  }
+  
+  .quiz-section {
+    padding: var(--spacing-4);
+  }
+  
+  .quiz-options {
+    grid-template-columns: 1fr;
+  }
+
+  .quiz-actions {
+    flex-direction: column;
+    gap: var(--spacing-2);
+  }
+
+  .quiz-actions button {
+    margin: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar-brand {
+    font-size: 1.2rem;
+  }
+
+  .navbar-menu li a {
+    padding: var(--spacing-1);
+  }
+
+  .hero-content h1 {
+    font-size: 2rem;
+  }
+
+  .form-section {
+    padding: var(--spacing-4);
+  }
+}

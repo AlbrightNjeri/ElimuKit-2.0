@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElimuKit - Subscribe</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* CSS Variables */
+        :root {
+            --spacing-1: 8px;
+            --spacing-2: 12px;
+            --spacing-3: 16px;
+            --spacing-4: 24px;
+            --spacing-5: 32px;
+            --spacing-6: 48px;
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --radius-full: 9999px;
+            --transition: all 0.3s ease;
+            --color-primary: #ff6b35; /* Orange */
+            --color-secondary: #00d4aa; /* Cyan/Green */
+            --color-accent: #7b68ee; /* Purple */
+            --color-surface: #f8f9fa; /* Light gray */
+            --color-surface-2: #e9ecef; /* Lighter gray */
+            --color-text: #333333; /* Dark text */
+            --color-info: #3b82f6;
+            --color-success: #00c853;
+            --border-color: rgba(0, 0, 0, 0.1);
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #ffffff;
+            color: var(--color-text);
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--spacing-3) var(--spacing-6);
+            background: #ffffff;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .navbar-menu {
+            display: flex;
+            gap: var(--spacing-3);
+            list-style: none;
+        }
+
+        .navbar-menu a {
+            color: var(--color-text);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .navbar-menu a:hover {
+            color: var(--color-primary);
+        }
+
+        /* Payments Hero */
+        .payments-hero {
+            background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%); /* Light indigo gradient */
+            color: var(--color-text);
+            padding: var(--spacing-6);
+            text-align: center;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-3);
+            margin-top: var(--spacing-4);
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            flex: 1 1 180px;
+            padding: var(--spacing-3);
+            background: #ffffff;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Payment Toggle */
+        .payment-toggle {
+            display: flex;
+            justify-content: center;
+            margin: var(--spacing-4) auto;
+            background: var(--color-surface-2);
+            padding: var(--spacing-1);
+            border-radius: var(--radius-full);
+            max-width: 300px;
+        }
+
+        .toggle-btn {
+            flex: 1;
+            padding: var(--spacing-2);
+            border: none;
+            border-radius: var(--radius-full);
+            background: transparent;
+            cursor: pointer;
+            font-weight: 500;
+            text-align: center;
+            color: var(--color-text);
+        }
+
+        .toggle-btn.active {
+            background: var(--color-primary);
+            color: #ffffff;
+        }
+
+        /* Pricing Grid */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--spacing-3);
+            padding: var(--spacing-5);
+            max-width: 1400px;
+            margin: 0 auto;
+            align-items: stretch;
+        }
+
+        .pricing-card {
+            display: flex;
+            flex-direction: column;
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-4);
+            color: var(--color-text);
+            position: relative;
+            border: 2px solid transparent;
+            transition: var(--transition);
+            box-shadow: var(--shadow-md);
+            min-height: 480px;
+            background: #ffffff;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--color-primary);
+        }
+
+        /* Card Colors */
+        .basic {
+            background: linear-gradient(145deg, #ffe6d5 0%, #ffffff 100%); /* Light orange */
+        }
+
+        .popular {
+            background: linear-gradient(145deg, #ffdede 0%, #ffffff 100%); /* Light red */
+        }
+
+        .premium {
+            background: linear-gradient(145deg, #e6e2ff 0%, #ffffff 100%); /* Light purple */
+        }
+
+        .ultimate {
+            background: linear-gradient(145deg, #d5f2ea 0%, #ffffff 100%); /* Light cyan */
+        }
+
+        .pricing-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+        }
+
+        /* Badges */
+        .popular-badge, .best-value-badge, .expert-choice-badge {
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            padding: var(--spacing-1) var(--spacing-3);
+            border-radius: var(--radius-full);
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .popular-badge {
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+        }
+
+        .best-value-badge {
+            background: linear-gradient(45deg, #00d4aa, #00a085);
+        }
+
+        .expert-choice-badge {
+            background: linear-gradient(45deg, #7b68ee, #6a5acd);
+        }
+
+        /* Plan Header and Price */
+        .plan-header {
+            text-align: center;
+            margin-bottom: var(--spacing-3);
+        }
+
+        .plan-icon {
+            font-size: 3rem;
+            margin-bottom: var(--spacing-2);
+            color: var(--color-primary);
+        }
+
+        .plan-header h3 {
+            font-size: 1.8rem;
+            margin-bottom: var(--spacing-2);
+        }
+
+        .plan-price {
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            gap: var(--spacing-1);
+            flex-wrap: nowrap;
+        }
+
+        .currency, .period {
+            font-size: 1.1rem;
+            color: var(--color-text);
+        }
+
+        .amount {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+
+        .savings {
+            text-align: center;
+            padding: var(--spacing-1);
+            border-radius: var(--radius-sm);
+            background: var(--color-surface-2);
+            color: var(--color-text);
+            font-size: 0.9rem;
+        }
+
+        /* Plan Features */
+        .plan-features {
+            flex-grow: 1;
+            margin: var(--spacing-3) 0;
+        }
+
+        .plan-features ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .plan-features li {
+            padding: var(--spacing-2) 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .plan-features li:last-child {
+            border-bottom: none;
+        }
+
+        /* Plan Button */
+        .plan-btn {
+            margin-top: auto;
+            width: 100%;
+            padding: var(--spacing-3);
+            border: none;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            cursor: pointer;
+            color: #ffffff;
+        }
+
+        .basic .plan-btn {
+            background: linear-gradient(45deg, #ff8f5a, #ff4d4d);
+        }
+
+        .popular .plan-btn {
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+        }
+
+        .premium .plan-btn {
+            background: linear-gradient(45deg, #7b68ee, #6a5acd);
+        }
+
+        .ultimate .plan-btn {
+            background: linear-gradient(45deg, #00d4aa, #00a085);
+        }
+
+        .plan-note {
+            text-align: center;
+            color: var(--color-text);
+            font-size: 0.9rem;
+            margin-top: var(--spacing-2);
+        }
+
+        /* Features Comparison */
+        .features-comparison {
+            max-width: 1200px;
+            margin: var(--spacing-5) auto;
+            padding: var(--spacing-4);
+            background: #ffffff;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+        }
+
+        .features-comparison h3 {
+            text-align: center;
+            margin-bottom: var(--spacing-4);
+            font-size: 1.8rem;
+        }
+
+        .comparison-table {
+            display: grid;
+            grid-template-columns: 2fr repeat(4, 1fr);
+            gap: var(--spacing-2);
+            text-align: center;
+        }
+
+        .comparison-header > div, .comparison-row > div {
+            padding: var(--spacing-2);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .comparison-header > div {
+            background: var(--color-surface);
+            font-weight: 700;
+            border-radius: var(--radius-md);
+        }
+
+        .comparison-row > div:first-child {
+            justify-content: flex-start;
+        }
+
+        /* Payment Modal */
+        .payment-modal {
+            max-width: 580px;
+            width: 90%;
+            margin: 0 auto;
+            padding: var(--spacing-4);
+            background: #ffffff;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-3);
+        }
+
+        .payment-summary {
+            background: var(--color-surface);
+            padding: var(--spacing-3);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--spacing-3);
+        }
+
+        .plan-summary h3 {
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-2);
+        }
+
+        .amount-display {
+            text-align: center;
+        }
+
+        .total-amount {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-secondary);
+        }
+
+        .payment-form {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-3);
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-2);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: var(--spacing-2);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            background: #ffffff;
+            color: var(--color-text);
+        }
+
+        .form-group input:focus {
+            border-color: var(--color-primary);
+            outline: none;
+        }
+
+        .payment-steps {
+            background: var(--color-info);
+            color: #ffffff;
+            padding: var(--spacing-3);
+            border-radius: var(--radius-md);
+            margin: var(--spacing-3) 0;
+        }
+
+        .payment-steps ol {
+            margin-left: var(--spacing-3);
+        }
+
+        .payment-security {
+            background: var(--color-success);
+            color: #ffffff;
+            padding: var(--spacing-3);
+            border-radius: var(--radius-md);
+            text-align: center;
+            margin: var(--spacing-3) 0;
+        }
+
+        .btn-success {
+            background: var(--color-success);
+            color: #ffffff;
+            padding: var(--spacing-3);
+            border: none;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-success:hover {
+            background: #00a847;
+        }
+
+        .payment-status {
+            text-align: center;
+            padding: var(--spacing-5);
+        }
+
+        .status-icon {
+            font-size: 4rem;
+            margin-bottom: var(--spacing-3);
+        }
+
+        .status-progress {
+            margin-top: var(--spacing-4);
+        }
+
+        .progress-bar {
+            background: var(--color-surface-2);
+            border-radius: var(--radius-full);
+            height: 8px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+            border-radius: var(--radius-full);
+        }
+
+        /* Footer */
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: var(--spacing-3);
+            padding: var(--spacing-4);
+            max-width: 1400px;
+            margin: 0 auto;
+            background: #ffffff;
+        }
+
+        .footer-section h4 {
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-3);
+            font-size: 1.2rem;
+        }
+
+        .payment-badges {
+            display: flex;
+            gap: var(--spacing-2);
+            margin-top: var(--spacing-2);
+        }
+
+        .payment-badge {
+            background: var(--color-primary);
+            color: #ffffff;
+            padding: var(--spacing-1) var(--spacing-2);
+            border-radius: var(--radius-sm);
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .pricing-grid {
+                grid-template-columns: 1fr;
+                gap: var(--spacing-2);
+            }
+
+            .pricing-card {
+                min-height: auto;
+            }
+
+            .comparison-table {
+                grid-template-columns: 1fr;
+            }
+
+            .comparison-row > div {
+                justify-content: flex-start;
+                padding: var(--spacing-2);
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .payment-toggle {
+                max-width: 100%;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: var(--spacing-2);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .plan-price .amount {
+                font-size: 1.8rem;
+            }
+
+            .plan-header h3 {
+                font-size: 1.4rem;
+            }
+
+            .pricing-card {
+                padding: var(--spacing-3);
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-brand">ElimuKit</div>
+        <ul class="navbar-menu">
+            <li><a href="classes.html">📚 Classes</a></li>
+            <li><a href="quiz.html">🎯 Quiz</a></li>
+            <li><a href="profile.html">👤 Profile</a></li>
+            <li><a href="payments.html">💳 Subscribe</a></li>
+            <li><a href="#" onclick="logout()">🚪 Logout</a></li>
+        </ul>
+    </nav>
+
+    <section class="payments-hero">
+        <div class="hero-content">
+            <h1>🚀 Choose Your Learning Plan</h1>
+            <p>Unlock unlimited access to quality Kenyan curriculum content</p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <strong>1000+</strong>
+                    <span>Interactive Lessons</span>
+                </div>
+                <div class="stat">
+                    <strong>500+</strong>
+                    <span>Practice Quizzes</span>
+                </div>
+                <div class="stat">
+                    <strong>100+</strong>
+                    <span>Study Resources</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pricing-section">
+        <div class="pricing-header">
+            <h2>💰 Affordable Plans for Every Student</h2>
+            <p>Start your learning journey with flexible payment options</p>
+            <div class="payment-toggle">
+                <button class="toggle-btn active" onclick="showPaymentMethod('mpesa')" id="mpesa-toggle">
+                    📱 M-Pesa
+                </button>
+                <button class="toggle-btn" onclick="showPaymentMethod('card')" id="card-toggle">
+                    💳 Card Payment
+                </button>
+            </div>
+        </div>
+
+        <div class="pricing-grid">
+            <!-- Daily Plan -->
+            <div class="pricing-card basic">
+                <div class="plan-header">
+                    <div class="plan-icon">⚡</div>
+                    <h3>Daily Access</h3>
+                    <div class="plan-price">
+                        <span class="currency">KSh</span>
+                        <span class="amount">50</span>
+                        <span class="period">/day</span>
+                    </div>
+                </div>
+                <div class="plan-features">
+                    <ul>
+                        <li>✅ 24-hour full access</li>
+                        <li>✅ All subjects & grades</li>
+                        <li>✅ Interactive lessons</li>
+                        <li>✅ Unlimited quizzes</li>
+                        <li>✅ Mobile & web access</li>
+                        <li>✅ Progress tracking</li>
+                        <li>✅ Study reminders</li>
+                        <li>❌ Offline downloads</li>
+                    </ul>
+                </div>
+                <button class="plan-btn" onclick="selectPlan('daily', 50)">Upgrade</button>
+                <div class="plan-note">Perfect for quick revision</div>
+            </div>
+
+            <!-- Weekly Plan -->
+            <div class="pricing-card popular">
+                <div class="popular-badge">Most Popular</div>
+                <div class="plan-header">
+                    <div class="plan-icon">🔥</div>
+                    <h3>Weekly Access</h3>
+                    <div class="plan-price">
+                        <span class="currency">KSh</span>
+                        <span class="amount">150</span>
+                        <span class="period">/week</span>
+                    </div>
+                    <div class="savings">Save KSh 200 vs Daily</div>
+                </div>
+                <div class="plan-features">
+                    <ul>
+                        <li>✅ 7 days full access</li>
+                        <li>✅ All subjects & grades</li>
+                        <li>✅ Interactive lessons</li>
+                        <li>✅ Practice quizzes</li>
+                        <li>✅ Mobile friendly</li>
+                        <li>✅ Basic progress tracking</li>
+                        <li>❌ Offline downloads</li>
+                    </ul>
+                </div>
+                <button class="plan-btn" onclick="selectPlan('weekly', 150)">Your current plan</button>
+                <div class="plan-note">Great for exam preparation</div>
+            </div>
+
+            <!-- Monthly Plan -->
+            <div class="pricing-card premium">
+                <div class="best-value-badge">Best Value</div>
+                <div class="plan-header">
+                    <div class="plan-icon">💎</div>
+                    <h3>Monthly Access</h3>
+                    <div class="plan-price">
+                        <span class="currency">KSh</span>
+                        <span class="amount">450</span>
+                        <span class="period">/month</span>
+                    </div>
+                    <div class="savings">Save KSh 1,050 vs Daily</div>
+                </div>
+                <div class="plan-features">
+                    <ul>
+                        <li>✅ 30 days full access</li>
+                        <li>✅ All subjects & grades</li>
+                        <li>✅ Interactive lessons</li>
+                        <li>✅ Unlimited quizzes</li>
+                        <li>✅ Mobile & web access</li>
+                        <li>✅ Advanced progress tracking</li>
+                        <li>✅ Study reminders</li>
+                        <li>❌ Offline downloads</li>
+                    </ul>
+                </div>
+                <button class="plan-btn" onclick="selectPlan('monthly', 450)">Upgrade</button>
+                <div class="plan-note">Best value for regular study</div>
+            </div>
+
+            <!-- Yearly Plan -->
+            <div class="pricing-card ultimate">
+                <div class="expert-choice-badge">Expert Choice</div>
+                <div class="plan-header">
+                    <div class="plan-icon">👑</div>
+                    <h3>Yearly Access</h3>
+                    <div class="plan-price">
+                        <span class="currency">KSh</span>
+                        <span class="amount">4,500</span>
+                        <span class="period">/year</span>
+                    </div>
+                    <div class="savings">Save KSh 13,750 vs Daily</div>
+                </div>
+                <div class="plan-features">
+                    <ul>
+                        <li>✅ 365 days full access</li>
+                        <li>✅ All subjects & grades</li>
+                        <li>✅ Interactive lessons</li>
+                        <li>✅ Unlimited quizzes</li>
+                        <li>✅ All device access</li>
+                        <li>✅ Advanced analytics</li>
+                        <li>✅ Priority support</li>
+                        <li>✅ Offline downloads</li>
+                        <li>✅ Certificates</li>
+                    </ul>
+                </div>
+                <button class="plan-btn" onclick="selectPlan('yearly', 4500)">Upgrade</button>
+                <div class="plan-note">Complete learning solution</div>
+            </div>
+        </div>
+
+        <!-- Features Comparison -->
+        <div class="features-comparison">
+            <h3>📊 Plan Comparison</h3>
+            <div class="comparison-table">
+                <div class="comparison-header">
+                    <div>Feature</div>
+                    <div>Daily</div>
+                    <div>Weekly</div>
+                    <div>Monthly</div>
+                    <div>Yearly</div>
+                </div>
+                <div class="comparison-row">
+                    <div>Full Content Access</div>
+                    <div>✅</div>
+                    <div>✅</div>
+                    <div>✅</div>
+                    <div>✅</div>
+                </div>
+                <div class="comparison-row">
+                    <div>Progress Tracking</div>
+                    <div>❌</div>
+                    <div>✅</div>
+                    <div>✅</div>
+                    <div>✅</div>
+                </div>
+                <div class="comparison-row">
+                    <div>Offline Downloads</div>
+                    <div>❌</div>
+                    <div>❌</div>
+                    <div>❌</div>
+                    <div>✅</div>
+                </div>
+                <div class="comparison-row">
+                    <div>Certificates</div>
+                    <div>❌</div>
+                    <div>❌</div>
+                    <div>❌</div>
+                    <div>✅</div>
+                </div>
+                <div class="comparison-row">
+                    <div>Priority Support</div>
+                    <div>❌</div>
+                    <div>❌</div>
+                    <div>❌</div>
+                    <div>✅</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Modal -->
+    <div id="payment-modal" class="modal hidden">
+        <div class="modal-content payment-modal">
+            <div class="modal-header">
+                <h2 id="payment-title">Complete Your Payment</h2>
+                <button class="close-btn" onclick="closePaymentModal()">&times;</button>
+            </div>
+            
+            <!-- M-Pesa Payment -->
+            <div id="mpesa-payment" class="payment-method">
+                <div class="payment-summary">
+                    <div class="plan-summary">
+                        <h3 id="selected-plan">Weekly Access Plan</h3>
+                        <div class="amount-display">
+                            <span class="total-amount">KSh <span id="total-amount">150</span></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <form id="mpesa-form" class="payment-form">
+                    <div class="form-group">
+                        <label for="mpesa-phone">📱 M-Pesa Phone Number</label>
+                        <input type="tel" id="mpesa-phone" placeholder="07xxxxxxxx or 254xxxxxxx" required>
+                        <small>Enter the phone number registered with M-Pesa</small>
+                    </div>
+                    
+                    <div class="payment-steps">
+                        <h4>Payment Steps:</h4>
+                        <ol>
+                            <li>Enter your M-Pesa phone number</li>
+                            <li>Click "Pay with M-Pesa" button</li>
+                            <li>Check your phone for STK push prompt</li>
+                            <li>Enter your M-Pesa PIN</li>
+                            <li>Wait for confirmation</li>
+                        </ol>
+                    </div>
+                    
+                    <button type="submit" class="btn-success payment-btn">
+                        📱 Pay with M-Pesa
+                    </button>
+                </form>
+            </div>
+            
+            <!-- Card Payment -->
+            <div id="card-payment" class="payment-method hidden">
+                <div class="payment-summary">
+                    <div class="plan-summary">
+                        <h3 id="selected-plan-card">Weekly Access Plan</h3>
+                        <div class="amount-display">
+                            <span class="total-amount">KSh <span id="total-amount-card">150</span></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <form id="card-form" class="payment-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="card-number">💳 Card Number</label>
+                            <input type="text" id="card-number" placeholder="1234 5678 9012 3456" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="card-expiry">📅 Expiry Date</label>
+                            <input type="text" id="card-expiry" placeholder="MM/YY" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="card-cvv">🔒 CVV</label>
+                            <input type="text" id="card-cvv" placeholder="123" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="card-name">👤 Cardholder Name</label>
+                        <input type="text" id="card-name" placeholder="John Doe" required>
+                    </div>
+                    
+                    <div class="payment-security">
+                        <p>🔒 Your payment is secured with 256-bit SSL encryption</p>
+                    </div>
+                    
+                    <button type="submit" class="btn-success payment-btn">
+                        💳 Pay with Card
+                    </button>
+                </form>
+            </div>
+            
+            <!-- Payment Status -->
+            <div id="payment-status" class="payment-status hidden">
+                <div class="status-content">
+                    <div class="status-icon" id="status-icon">⏳</div>
+                    <h3 id="status-title">Processing Payment...</h3>
+                    <p id="status-message">Please wait while we process your payment</p>
+                    <div class="status-progress">
+                        <div class="progress-bar">
+                            <div id="payment-progress" class="progress-fill"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Secure Payments</h4>
+                <p>All payments are processed securely using industry-standard encryption.</p>
+                <div class="payment-badges">
+                    <span class="payment-badge">📱 M-Pesa</span>
+                    <span class="payment-badge">💳 Visa</span>
+                    <span class="payment-badge">💳 Mastercard</span>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Money-Back Guarantee</h4>
+                <p>Not satisfied? Get a full refund within 7 days of purchase.</p>
+            </div>
+            <div class="footer-section">
+                <h4>24/7 Support</h4>
+                <p>Our support team is always ready to help you with any payment issues.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 ElimuKit. Secure payments powered by Safaricom M-Pesa & Stripe.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

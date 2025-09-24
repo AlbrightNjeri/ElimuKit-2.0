@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElimuKit - Teacher Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Enhanced Teacher Dashboard Styles */
+        .dashboard-hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: var(--spacing-6) 0;
+            text-align: center;
+            margin: 0;
+            border-radius: 0;
+        }
+
+        .dashboard-section {
+            padding: var(--spacing-6);
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .dashboard-section h2 {
+            text-align: center;
+            margin-bottom: var(--spacing-5);
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-text);
+        }
+
+        /* Enhanced Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-4);
+            margin-bottom: var(--spacing-6);
+        }
+
+        .stat-card {
+            background: linear-gradient(145deg, #ffffff, #f8f9ff);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-5);
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            border: 2px solid transparent;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--color-primary);
+        }
+
+        .stat-icon {
+            font-size: 3rem;
+            margin-bottom: var(--spacing-2);
+            display: block;
+        }
+
+        .stat-card h3 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-1);
+        }
+
+        .stat-card p {
+            color: var(--color-text-light);
+            font-weight: 500;
+        }
+
+        /* Enhanced Quick Actions */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-5);
+        }
+
+        .action-card {
+            background: linear-gradient(145deg, #ffffff, #f8f9ff);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-6);
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            border: 2px solid transparent;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .action-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+        }
+
+        .action-card:nth-child(1)::before {
+            background: linear-gradient(90deg, #ff6b35, #f7931e);
+        }
+
+        .action-card:nth-child(2)::before {
+            background: linear-gradient(90deg, #00d4aa, #00a085);
+        }
+
+        .action-card:nth-child(3)::before {
+            background: linear-gradient(90deg, #7b68ee, #6a5acd);
+        }
+
+        .action-card:nth-child(4)::before {
+            background: linear-gradient(90deg, #ff4444, #cc0000);
+        }
+
+        .action-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--color-primary);
+        }
+
+        .action-icon {
+            font-size: 4rem;
+            margin-bottom: var(--spacing-3);
+            display: block;
+        }
+
+        .action-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: var(--spacing-2);
+            color: var(--color-text);
+        }
+
+        .action-card p {
+            color: var(--color-text-light);
+            margin-bottom: var(--spacing-4);
+            line-height: 1.5;
+        }
+
+        /* Enhanced Modals */
+        .modal-content {
+            max-width: 700px;
+            width: 95%;
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            color: white;
+            margin: calc(-1 * var(--spacing-5));
+            margin-bottom: var(--spacing-5);
+            padding: var(--spacing-4);
+            border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+        }
+
+        .modal-header h2 {
+            color: white;
+            margin: 0;
+        }
+
+        .modal-header .close-btn {
+            color: white;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-body {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-4);
+        }
+
+        .modal-body label {
+            font-weight: 600;
+            color: var(--color-text);
+        }
+
+        .modal-body input,
+        .modal-body select,
+        .modal-body textarea {
+            width: 100%;
+            padding: var(--spacing-3);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            background: var(--color-surface);
+            transition: var(--transition);
+        }
+
+        .modal-body input:focus,
+        .modal-body select:focus,
+        .modal-body textarea:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+        }
+
+        .modal-body textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .modal-footer {
+            display: flex;
+            gap: var(--spacing-3);
+            justify-content: flex-end;
+            margin-top: var(--spacing-5);
+            padding-top: var(--spacing-4);
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* Form Groups */
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-2);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-3);
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .file-input-wrapper input[type="file"] {
+            position: absolute;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .file-input-display {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-2);
+            padding: var(--spacing-3);
+            border: 2px dashed var(--border-color);
+            border-radius: var(--radius-md);
+            background: var(--color-surface);
+            transition: var(--transition);
+            text-align: center;
+            color: var(--color-text-light);
+        }
+
+        .file-input-wrapper:hover .file-input-display {
+            border-color: var(--color-primary);
+            background: var(--color-surface-2);
+        }
+
+        /* Quiz Creation Specific */
+        .quiz-questions {
+            background: var(--color-surface-2);
+            border-radius: var(--radius-md);
+            padding: var(--spacing-4);
+            margin: var(--spacing-3) 0;
+        }
+
+        .question-builder {
+            background: var(--color-card);
+            border-radius: var(--radius-md);
+            padding: var(--spacing-4);
+            margin-bottom: var(--spacing-3);
+            border: 1px solid var(--border-color);
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-2);
+        }
+
+        .question-counter {
+            background: var(--color-primary);
+            color: white;
+            padding: var(--spacing-1) var(--spacing-2);
+            border-radius: var(--radius-full);
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: var(--spacing-2);
+        }
+
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+
+            .quick-actions {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-footer {
+                flex-direction: column;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-brand">ElimuKit Teacher</div>
+        <ul class="navbar-menu">
+            <li><a href="teacher-dashboard.html">📊 Dashboard</a></li>
+            <li><a href="classes.html">📚 Classes</a></li>
+            <li><a href="quiz.html">🎯 Quiz</a></li>
+            <li><a href="#" onclick="logout()">🚪 Logout</a></li>
+        </ul>
+    </nav>
+
+    <section class="dashboard-hero">
+        <div class="hero-content">
+            <h1>👋 Welcome Back, Teacher!</h1>
+            <p>Manage your classes, create lessons, and track student progress</p>
+        </div>
+    </section>
+
+    <section class="dashboard-section">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">📚</div>
+                <h3>15</h3>
+                <p>Lessons Uploaded</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🎓</div>
+                <h3>240</h3>
+                <p>Students Enrolled</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🏆</div>
+                <h3>85%</h3>
+                <p>Average Quiz Score</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📄</div>
+                <h3>12</h3>
+                <p>Resources Shared</p>
+            </div>
+        </div>
+
+        <h2>Quick Actions</h2>
+        <div class="quick-actions">
+            <div class="action-card">
+                <div class="action-icon">📝</div>
+                <h3>Create New Lesson</h3>
+                <p>Add a new interactive lesson for your students with rich content and multimedia support.</p>
+                <button class="btn-primary" onclick="showCreateLesson()">Add Lesson</button>
+            </div>
+            <div class="action-card">
+                <div class="action-icon">🎯</div>
+                <h3>Create New Quiz</h3>
+                <p>Design a comprehensive quiz to test your students' knowledge and understanding.</p>
+                <button class="btn-primary" onclick="showCreateQuiz()">Add Quiz</button>
+            </div>
+            <div class="action-card">
+                <div class="action-icon">📊</div>
+                <h3>View Student Progress</h3>
+                <p>Track your students' performance, engagement, and learning analytics in detail.</p>
+                <button class="btn-secondary" onclick="viewStudentProgress()">View Progress</button>
+            </div>
+            <div class="action-card">
+                <div class="action-icon">📄</div>
+                <h3>Manage Content</h3>
+                <p>Edit, update, or organize your existing lessons, quizzes, and educational resources.</p>
+                <button class="btn-secondary" onclick="manageClasses()">Manage Content</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lesson Creation Modal -->
+    <div id="lesson-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📝 Create New Lesson</h2>
+                <button class="close-btn" onclick="closeLessonModal()">&times;</button>
+            </div>
+            <form id="create-lesson-form" onsubmit="handleCreateLesson(event)">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="lesson-title">Lesson Title</label>
+                        <input type="text" id="lesson-title" name="title" placeholder="Enter lesson title" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="lesson-class">Select Class</label>
+                            <select id="lesson-class" name="classId" required>
+                                <option value="">Choose Class</option>
+                                <option value="1">Grade 1</option>
+                                <option value="2">Grade 2</option>
+                                <option value="3">Grade 3</option>
+                                <option value="10">Form 1</option>
+                                <option value="11">Form 2</option>
+                                <option value="12">Form 3</option>
+                                <option value="13">Form 4</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="lesson-subject">Select Subject</label>
+                            <select id="lesson-subject" name="subjectId" required>
+                                <option value="">Choose Subject</option>
+                                <option value="1">Mathematics</option>
+                                <option value="2">English</option>
+                                <option value="3">Science</option>
+                                <option value="4">Kiswahili</option>
+                                <option value="5">Social Studies</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="lesson-content">Lesson Content</label>
+                        <textarea id="lesson-content" name="content" placeholder="Enter detailed lesson content, objectives, and activities..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lesson-file">Upload File (PDF, DOCX, Images)</label>
+                        <div class="file-input-wrapper">
+                            <input type="file" id="lesson-file" name="file" accept=".pdf,.docx,.doc,.jpg,.jpeg,.png">
+                            <div class="file-input-display">
+                                <span>📁 Click to select file or drag and drop</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeLessonModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Create Lesson</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Quiz Creation Modal -->
+    <div id="quiz-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🎯 Create New Quiz</h2>
+                <button class="close-btn" onclick="closeQuizModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="quiz-title-input">Quiz Title</label>
+                        <input type="text" id="quiz-title-input" placeholder="Enter quiz title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="quiz-subject">Subject</label>
+                        <select id="quiz-subject" required>
+                            <option value="">Choose Subject</option>
+                            <option value="mathematics">Mathematics</option>
+                            <option value="english">English</option>
+                            <option value="science">Science</option>
+                            <option value="kiswahili">Kiswahili</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="quiz-questions">
+                    <h3>Add Questions</h3>
+                    <div class="question-builder">
+                        <div class="question-counter">Question 1</div>
+                        <div class="form-group">
+                            <label for="quiz-question-input">Question</label>
+                            <input type="text" id="quiz-question-input" placeholder="Enter your question">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Answer Options</label>
+                            <div class="options-grid">
+                                <input type="text" id="option1" placeholder="Option A">
+                                <input type="text" id="option2" placeholder="Option B">
+                                <input type="text" id="option3" placeholder="Option C">
+                                <input type="text" id="option4" placeholder="Option D">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="correct-answer">Correct Answer</label>
+                            <select id="correct-answer">
+                                <option value="">Select correct answer</option>
+                            </select>
+                        </div>
+                        
+                        <button type="button" class="btn-secondary" onclick="addQuestion()">Add Question</button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-secondary" onclick="closeQuizModal()">Cancel</button>
+                <button type="button" class="btn-primary" onclick="createQuiz()">Create Quiz</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Enhanced file input display
+        document.getElementById('lesson-file').addEventListener('change', function(e) {
+            const fileName = e.target.files[0]?.name || 'Click to select file or drag and drop';
+            const display = document.querySelector('.file-input-display span');
+            display.textContent = e.target.files[0] ? `📁 ${fileName}` : '📁 Click to select file or drag and drop';
+        });
+
+        // Update correct answer options when options are filled
+        function updateCorrectAnswerOptions() {
+            const correctSelect = document.getElementById('correct-answer');
+            const options = [
+                document.getElementById('option1').value,
+                document.getElementById('option2').value,
+                document.getElementById('option3').value,
+                document.getElementById('option4').value
+            ];
+
+            correctSelect.innerHTML = '<option value="">Select correct answer</option>';
+            options.forEach((option, index) => {
+                if (option.trim()) {
+                    const optionElement = document.createElement('option');
+                    optionElement.value = option;
+                    optionElement.textContent = `Option ${String.fromCharCode(65 + index)}: ${option}`;
+                    correctSelect.appendChild(optionElement);
+                }
+            });
+        }
+
+        // Add event listeners to option inputs
+        ['option1', 'option2', 'option3', 'option4'].forEach(id => {
+            document.getElementById(id).addEventListener('input', updateCorrectAnswerOptions);
+        });
+
+        function handleCreateLesson(e) {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            createLesson(formData);
+        }
+
+        // Make functions globally available
+        window.handleCreateLesson = handleCreateLesson;
+    </script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElimuKit - Profile</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-brand">ElimuKit</div>
+        <ul class="navbar-menu">
+            <li><a href="classes.html">📚 Classes</a></li>
+            <li><a href="quiz.html">🎯 Quiz</a></li>
+            <li><a href="profile.html">👤 Profile</a></li>
+            <li><a href="payments.html">💳 Subscribe</a></li>
+            <li><a href="#" onclick="logout()">🚪 Logout</a></li>
+        </ul>
+    </nav>
+
+    <section class="profile-section container">
+        <h1>Profile Settings</h1>
+        <form id="profile-form">
+            <div class="form-group">
+                <label for="profile-name">Name</label>
+                <input id="profile-name" type="text" required>
+            </div>
+            <div class="form-group">
+                <label for="profile-email">Email</label>
+                <input id="profile-email" type="email" required>
+            </div>
+            <div class="form-group">
+                <label for="profile-password">New Password (leave blank to keep current)</label>
+                <input id="profile-password" type="password">
+            </div>
+            <div class="form-group">
+                <label for="profile-grade">Grade/Class</label>
+                <select id="profile-grade">
+                    <option value="1">Grade 1</option>
+                    <option value="2">Grade 2</option>
+                    <option value="3">Grade 3</option>
+                    <option value="4">Grade 4</option>
+                    <option value="5">Grade 5</option>
+                    <option value="6">Grade 6</option>
+                    <option value="7">Grade 7</option>
+                    <option value="8">Grade 8</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="profile-pfp">Profile Picture</label>
+                <input id="profile-pfp" type="file" accept="image/*">
+            </div>
+            <div class="form-group">
+                <label for="theme-toggle">Theme</label>
+                <select id="theme-toggle">
+                    <option value="light">Light</option>
+                    <option value="dark">Dark</option>
+                </select>
+            </div>
+            <button type="submit" class="btn-primary">Update Profile</button>
+        </form>
+        
+        <h2>Progress Overview</h2>
+        <div id="progress-list">
+            <!-- Populated by JS -->
+        </div>
+        
+        <button class="btn-error" onclick="deleteAccount()">Delete Account</button>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>ElimuKit</h4>
+                <p>Empowering students with quality education.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <p>Contact us at support@elimukit.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 ElimuKit. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
